@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Controle · Bootstrap</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+   
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar-example" data-bs-offset="70" tabindex="0">
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="3000">
+            <div class="toast-header">
+                <i class="bi bi-bell-fill me-2 text-primary"></i>
+                <strong class="me-auto">Notificação</strong>
+                <small>agora</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Ação realizada com sucesso.
+            </div>
+        </div>
+    </div>
+
+
+    <nav id="navbar-example" class="navbar navbar-expand-lg bg-dark navbar-dark fixed-top py-2">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="bi bi-grid-3x3-gap-fill me-2"></i>Painel Cursos</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cursos">Cursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#estatisticas">Estatísticas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Navegação</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="#cursos">Cursos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#estatisticas">Estatísticas</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="container mt-3" data-bs-spy="scroll" data-bs-target="#navbar-example">
+
+        <section id="inicio" class="mb-5">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2><i class="bi bi-house-door"></i> Início</h2>
+       
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCurso" data-bs-popover="top" data-bs-content="Clique para cadastrar um novo curso" id="addCourseBtn">
+                    <i class="bi bi-plus-circle"></i> Adicionar Curso
+                </button>
+            </div>
+
+            <div id="carouselCursos" class="carousel slide mt-3" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselCursos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselCursos" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselCursos" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner rounded">
+                    <div class="carousel-item active">
+                        <img src="https://placehold.co/1200x400/0d6efd/white?text=Curso+de+JavaScript" class="d-block w-100" alt="...">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                            <h5>JavaScript moderno</h5>
+                            <p>Domine a linguagem da web</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://placehold.co/1200x400/198754/white?text=Curso+de+Python" class="d-block w-100" alt="...">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                            <h5>Python para dados</h5>
+                            <p>Do básico ao avançado</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://placehold.co/1200x400/dc3545/white?text=Curso+de+UX+Design" class="d-block w-100" alt="...">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                            <h5>UX/UI Design</h5>
+                            <p>Crie experiências incríveis</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselCursos" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselCursos" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Próximo</span>
+                </button>
+            </div>
+        </section>
+
+  
+        <section id="cursos" class="mb-5">
+            <div class="row align-items-center mb-3">
+                <div class="col">
+                    <h2><i class="bi bi-mortarboard"></i> Cursos cadastrados</h2>
+                </div>
+                <div class="col-auto">
+             
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-funnel"></i> Filtrar categoria
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="filtrarCursos('todos'); return false;">Todos</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="filtrarCursos('programacao'); return false;">Programação</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="filtrarCursos('design'); return false;">Design</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="filtrarCursos('dados'); return false;">Dados</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+  
+            <div id="spinnerCursos" class="text-center d-none">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Carregando...</span>
+                </div>
+                <p class="mt-2">Carregando cursos...</p>
+            </div>
+
+
+            <div class="row g-4" id="cardsContainer">
+   
+            </div>
+
+
+ 
+            <div id="liveAlert" class="alert alert-success alert-dismissible fade show mt-3" role="alert" style="display: none;">
+                <i class="bi bi-check-circle-fill"></i> <span id="alertText">Curso adicionado com sucesso!</span>
+                <button type="button" class="btn-close" onclick="fecharAlerta()"></button>
+            </div>
+        </section>
+
+
+        <section id="estatisticas" class="mb-5">
+            <h2><i class="bi bi-bar-chart"></i> Estatísticas</h2>
+            <p><strong>Progresso de cadastro:</strong> 6/10 cursos (60%)</p>
+            <div class="progress mb-4" style="height: 25px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">60%</div>
+            </div>
+        </section>
+
+
+        <section id="contato" class="mb-5">
+            <h2><i class="bi bi-envelope"></i> Contato</h2>
+            <p>Qualquer dúvida, utilize os toasts de notificação simulados.</p>
+            <button class="btn btn-outline-secondary" id="btnToastTest">Testar Toast (salvar)</button>
+            <button class="btn btn-outline-danger" id="btnToastDelete">Testar Toast (deletar)</button>
+        </section>
+    </div>
+
+
+    <div class="modal fade" id="modalCurso" tabindex="-1" aria-labelledby="modalCursoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCursoLabel"><i class="bi bi-plus-square"></i> Adicionar novo curso</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formCurso" class="needs-validation" novalidate>
+              
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="floatingNome" placeholder="Nome do curso" required>
+                            <label for="floatingNome">Nome do curso</label>
+                            <div class="invalid-feedback">Por favor, informe o nome.</div>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <select class="form-select" id="floatingCategoria" required>
+                                <option value="" disabled selected>Selecione</option>
+                                <option value="programacao">Programação</option>
+                                <option value="design">Design</option>
+                                <option value="dados">Dados</option>
+                            </select>
+                            <label for="floatingCategoria">Categoria</label>
+                            <div class="invalid-feedback">Escolha uma categoria.</div>
+                        </div>
+
+             
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class="bi bi-person-video3"></i></span>
+                            <input type="text" class="form-control" placeholder="Instrutor" id="instrutor" required>
+                            <span class="input-group-text"><i class="bi bi-pencil-square"></i></span>
+                            <div class="invalid-feedback">Instrutor obrigatório.</div>
+                        </div>
+
+            
+                        <label for="customRange" class="form-label">Carga horária (horas): <span id="rangeValue">40</span></label>
+                        <input type="range" class="form-range" min="10" max="200" step="5" value="40" id="customRange" oninput="document.getElementById('rangeValue').innerText = this.value">
+
+                        <div class="mb-3">
+                            <label class="form-label">Recursos inclusos:</label><br>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="checkVideo" value="video">
+                                <label class="form-check-label" for="checkVideo">Vídeo aulas</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="checkCertificado" value="certificado">
+                                <label class="form-check-label" for="checkCertificado">Certificado</label>
+                            </div>
+                        </div>
+
+                  
+                        <button type="submit" class="btn btn-success" id="submitCurso" data-bs-toggle="popover" title="Atenção" data-bs-content="Preencha todos os campos obrigatórios.">Salvar curso</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./index.js" ></script>
+
+
+
+    <div class="container">
+        <hr>
+        <p class="text-muted small">
+            <i class="bi bi-question-circle" data-bs-toggle="popover" title="Ajuda" data-bs-content="Use os cards para visualizar cursos. Os filtros alteram a exibição."></i> Dica: passe o mouse nos ícones.
+        </p>
+    </div>
+</body>
+</html>
